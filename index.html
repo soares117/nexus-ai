@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b18">
+<title>NEXUS AI</title>
+<style>
+:root{--bg:#050b18;--panel:#0a1730;--line:#163d68;--blue:#39baff;--cyan:#79e5ff;--muted:#91a9c3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102d50 0%,#071326 42%,var(--bg) 78%);color:#eaf8ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:720px;margin:auto;min-height:100vh;padding:20px 16px 28px;display:flex;flex-direction:column;gap:18px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1a4264;padding:8px 2px 16px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-weight:800;box-shadow:0 0 18px #1a9ed866,inset 0 0 14px #1a9ed833}
+h1{font-size:18px;letter-spacing:3px;margin:0}.sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.status{font-size:11px;color:#7ce9c2;display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;background:#58e6ad;border-radius:50%;box-shadow:0 0 10px #58e6ad}
+.hero{text-align:center;padding:20px 8px 10px}.orb{width:156px;height:156px;border-radius:50%;margin:0 auto 18px;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#174d78 0%,#0a2544 42%,#071326 68%);border:1px solid #3cbfff88;box-shadow:0 0 28px #168bd866,inset 0 0 28px #168bd844}
+.orb:before,.orb:after{content:"";position:absolute;inset:-9px;border:1px solid #49c8ff66;border-radius:50%;transform:rotateX(68deg)}.orb:after{inset:-18px;transform:rotateY(68deg);border-color:#49c8ff44}
+.core{font-size:42px;color:#9cecff;text-shadow:0 0 20px #38c5ff}
+.hero h2{font-size:22px;font-weight:600;margin:0 0 6px}.hero p{color:var(--muted);font-size:13px;margin:0}
+.panel{background:linear-gradient(145deg,#0c1d38dd,#08152add);border:1px solid #1c4770;border-radius:18px;padding:16px;box-shadow:0 10px 35px #0004}
+.panel-title{font-size:11px;letter-spacing:2px;color:#7bcfff;margin-bottom:12px}
+.chat{height:230px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 13px;border-radius:13px;font-size:13px;line-height:1.45}.bot{align-self:flex-start;background:#102b4a;border:1px solid #1d5681}.user{align-self:flex-end;background:#123d60;border:1px solid #287eaf}
+.controls{display:flex;gap:9px;margin-top:12px}.controls input{min-width:0;flex:1;background:#061225;border:1px solid #24547b;border-radius:12px;color:white;padding:13px;font-size:14px;outline:none}.controls button,.mic{border:1px solid #3dbdff;background:#0c3455;color:#dff8ff;border-radius:12px;padding:0 16px;font-weight:650}
+.mic{width:100%;padding:14px;margin-top:10px;letter-spacing:1px}.mic.listening{background:#174d68;box-shadow:0 0 20px #35bfff66}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:#0b1c35;border:1px solid #1b4268;border-radius:14px;padding:13px}.tile strong{display:block;font-size:12px;color:#d9f4ff}.tile span{font-size:11px;color:var(--muted)}
+.note{font-size:11px;line-height:1.5;color:#8da8c2;text-align:center;padding:0 10px}
+@media(min-width:600px){.app{padding-top:28px}.hero{padding:28px}.orb{width:178px;height:178px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">N</div><div><h1>NEXUS AI</h1><div class="sub">PERSONAL ASSISTANT</div></div></div><div class="status"><i class="dot"></i> INTERFACE ONLINE</div></header>
+<section class="hero"><div class="orb"><div class="core">N</div></div><h2>Olá. Eu sou o NEXUS.</h2><p>Seu assistente pessoal está pronto para receber comandos.</p></section>
+<section class="panel"><div class="panel-title">◆ CENTRAL DE CONVERSA</div><div class="chat" id="chat"><div class="msg bot">Sistema inicializado. Esta é a primeira interface do NEXUS AI. Ainda preciso ser conectado a um serviço de inteligência artificial para responder perguntas de verdade.</div></div><div class="controls"><input id="prompt" placeholder="Digite um comando..." autocomplete="off"><button id="send">Enviar</button></div><button class="mic" id="mic">🎙 FALAR COM O NEXUS</button></section>
+<section class="panel"><div class="panel-title">◆ MÓDULOS DO SISTEMA</div><div class="grid"><div class="tile"><strong>◆ Inteligência artificial</strong><span>Conexão pendente</span></div><div class="tile"><strong>◆ Comando de voz</strong><span>Ditado do navegador</span></div><div class="tile"><strong>◆ Gmail</strong><span>Integração futura</span></div><div class="tile"><strong>◆ Automações</strong><span>Permissões necessárias</span></div></div></section>
+<p class="note">PROTÓTIPO 01 · A interface já funciona. A conexão com IA, Gmail e automações será adicionada nas próximas etapas. Não coloque senhas ou chaves secretas nesta página.</p>
+</div>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('prompt');
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function send(){const v=input.value.trim();if(!v)return;add(v,'user');input.value='';add('Recebi seu comando. A conexão com o motor de IA ainda não foi configurada. Na próxima etapa vamos conectar o cérebro do NEXUS.','bot')}
+document.getElementById('send').onclick=send;input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+const mic=document.getElementById('mic');
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const rec=new SR();rec.lang='pt-BR';rec.onstart=()=>mic.classList.add('listening');rec.onend=()=>mic.classList.remove('listening');rec.onresult=e=>{input.value=e.results[0][0].transcript;send()};mic.onclick=()=>rec.start()}else{mic.onclick=()=>add('O reconhecimento de voz não está disponível neste navegador. Tente abrir no Chrome.','bot')}
+</script>
+</body>
+</html>
